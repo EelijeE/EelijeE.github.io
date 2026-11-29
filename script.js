@@ -1,160 +1,222 @@
-// ============ Тема (dark/light) ============
-const themeToggle = document.getElementById('themeToggle');
-const userTheme = localStorage.getItem('theme');
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-const initialTheme = userTheme || (systemDark ? 'dark' : 'light');
+"use strict";
 
-document.documentElement.setAttribute('data-theme', initialTheme);
-if (userTheme) document.documentElement.setAttribute('data-theme-user', 'true');
-themeToggle.textContent = initialTheme === 'dark' ? '☀️' : '🌙';
+// ============ Анимация печати в Hero ============
+const codeContent = document.getElementById('typewriter-target');
+const codeToType = `
+<span class="code-line"><span class="code-title">ВЕБ-РАЗРАБОТЧИК</span></span>
+<span class="code-line"><span class="code-keyword">&lt;div&gt;</span> <span class="code-string">'Открыт к новым проектам'</span></span>
+<span class="code-line indent-1"><span class="code-var">name</span>: <span class="code-string">'Илья Бабабеков'</span></span>
+<span class="code-line indent-2"><span class="code-tag">class</span>: <span class="code-string">'<span class="code-gold">Fullstack</span>, верстка с нуля,</span></span>
+<span class="code-line indent-3"><span class="code-string">правки и доработка проектов,</span></span>
+<span class="code-line indent-3"><span class="code-string"><span class="code-bl">WordPress</span> и <span class="code-red">1С-Битрикс</span>.'</span></span><span class="cursor"></span>
+`;
 
-themeToggle.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  document.documentElement.setAttribute('data-theme-user', 'true');
-  localStorage.setItem('theme', next);
-  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+function typeWriterHTML(element, html, speed = 5) {
+  let i = 0;
+  let isTag = false;
+  let currentHTML = "";
+
+  function type() {
+    if (i >= html.length) return;
+
+    const char = html.charAt(i);
+    if (char === '<') isTag = true;
+    if (char === '>') isTag = false;
+
+    currentHTML += char;
+
+    if (!isTag) {
+      element.innerHTML = currentHTML;
+      // Мёртвый код: курсор уже присутствует в конце шаблона codeToType,
+      // поэтому отдельное добавление во время печати не требуется.
+      // const cursor = document.querySelector('.cursor');
+      // if (cursor) element.appendChild(cursor);
+      i++;
+      setTimeout(type, speed + Math.random() * 10);
+    } else {
+      i++;
+      type();
+    }
+  }
+
+  element.innerHTML = "";
+  type();
+}
+
+if (codeContent) {
+  window.addEventListener('load', () => {
+    setTimeout(() => typeWriterHTML(codeContent, codeToType, 5), 500);
+  });
+}
+
+// ============ Эффект "Жидкой капли" ============
+// (без изменений — работает как надо)
+const navLinks = document.querySelectorAll('.nav-links a');
+const path = document.getElementById('bubble-path');
+const header = document.querySelector('.glass-header');
+
+function updatePath(activeLink) {
+  if (!activeLink) return;
+
+  const headerRect = header.getBoundingClientRect();
+  const linkRect = activeLink.getBoundingClientRect();
+
+  const cx = linkRect.left - headerRect.left + linkRect.width / 2;
+  const w = headerRect.width;
+  const h = headerRect.height;
+  const r = h / 2;
+
+  const isMobile = window.innerWidth <= 768;
+
+  if (!isMobile) {
+    // ДЕСКТОП (КАПЛЯ ВНИЗ)
+    const dipDepth = -40;
+    const dipWidth = 45;
+
+    const d = `
+      M ${r} 0 
+      L ${w - r} 0 
+      A ${r} ${r} 0 0 1 ${w} ${r} 
+      L ${w} ${h - r} 
+      A ${r} ${r} 0 0 1 ${w - r} ${h} 
+      L ${cx + dipWidth} ${h} 
+      C ${cx + dipWidth - 15} ${h}, ${cx + 30} ${h + dipDepth}, ${cx} ${h + dipDepth} 
+      C ${cx - 30} ${h + dipDepth}, ${cx - dipWidth + 15} ${h}, ${cx - dipWidth} ${h} 
+      L ${r} ${h} 
+      A ${r} ${r} 0 0 1 0 ${h - r} 
+      L 0 ${r} 
+      A ${r} ${r} 0 0 1 ${r} 0 
+      Z
+    `;
+    path.setAttribute('d', d);
+  } else {
+    // МОБИЛКА (КАПЛЯ ВВЕРХ)
+    const dipDepth = 50;
+    const dipWidth = 40;
+
+    const d = `
+      M ${r} 0
+      L ${cx - dipWidth} 0
+      C ${cx - dipWidth + 15} 0, ${cx - 40} ${dipDepth}, ${cx} ${dipDepth}
+      C ${cx + 40} ${dipDepth}, ${cx + dipWidth - 15} 0, ${cx + dipWidth} 0
+      L ${w - r} 0
+      A ${r} ${r} 0 0 1 ${w} ${r}
+      L ${w} ${h - r}
+      A ${r} ${r} 0 0 1 ${w - r} ${h}
+      L ${r} ${h}
+      A ${r} ${r} 0 0 1 0 ${h - r}
+      L 0 ${r}
+      A ${r} ${r} 0 0 1 ${r} 0
+      Z
+    `;
+    path.setAttribute('d', d);
+  }
+}
+
+// ============ SCROLL SPY (Авто-переключение иконок) ============
+const sections = document.querySelectorAll('section[id]');
+let isClickScrolling = false;
+let scrollTimeout; // было window.scrollTimeout — глобальная переменная, вынес в локальную
+
+const observerOptions = {
+  root: null,
+  rootMargin: '-40% 0px -55% 0px',
+  threshold: 0
+};
+
+const spyObserver = new IntersectionObserver((entries) => {
+  if (isClickScrolling) return;
+
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const activeId = entry.target.id;
+      const activeLink = document.querySelector(`.nav-links a[data-section="${activeId}"]`);
+
+      if (activeLink && !activeLink.classList.contains('active')) {
+        document.querySelector('.nav-links a.active')?.classList.remove('active');
+        activeLink.classList.add('active');
+        updatePath(activeLink);
+      }
+    }
+  });
+}, observerOptions);
+
+sections.forEach(section => spyObserver.observe(section));
+
+// Клик по ссылке
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    isClickScrolling = true;
+    document.querySelector('.nav-links a.active')?.classList.remove('active');
+    link.classList.add('active');
+    updatePath(link);
+
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      isClickScrolling = false;
+    }, 800);
+  });
 });
 
-// ============ Reveal on scroll ============
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
+// Инициализация и ресайз
+window.addEventListener('load', () => updatePath(document.querySelector('.nav-links a.active')));
+window.addEventListener('resize', () => updatePath(document.querySelector('.nav-links a.active')));
+
+// ============ Модалка ============
+const modal = document.getElementById('contactModal');
+const openModalBtn = document.getElementById('openModalBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const floatingContact = document.getElementById('floatingContact');
+
+function openModal() {
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+openModalBtn.addEventListener('click', openModal);
+floatingContact.addEventListener('click', openModal);
+closeModalBtn.addEventListener('click', closeModal);
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    floatingContact.classList.add('visible');
+  } else {
+    floatingContact.classList.remove('visible');
+  }
+});
+
+// ============ Reveal-анимации ============
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1 });
+revealElements.forEach(el => revealObserver.observe(el));
 
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-document.querySelectorAll('.reveal-stagger').forEach((el) => observer.observe(el));
-
-// ============ Прогресс-бар чтения ============
-const progressBar = document.getElementById('scrollProgress');
-
-function updateProgress() {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  progressBar.style.width = progress + '%';
-}
-
-// ============ Кнопка «Наверх» ============
-const backToTop = document.getElementById('backToTop');
-
-function updateBackToTop() {
-  if (window.scrollY > 600) {
-    backToTop.classList.add('visible');
-  } else {
-    backToTop.classList.remove('visible');
-  }
-}
-
-backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-// ============ Параллакс всего слоя пятен ============
-const heroBg = document.querySelector('.hero-bg');
-
-function updateParallax() {
-  if (!heroBg) return;
-  const y = window.scrollY;
-  if (y > window.innerHeight) return;
-  heroBg.style.transform = `translateY(${y * 0.2}px)`;
-}
-
-// Общий обработчик скролла — один на всё (производительность)
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      updateProgress();
-      updateBackToTop();
-      updateParallax();
-      ticking = false;
-    });
-    ticking = true;
-  }
-});
-
-updateProgress();
-updateBackToTop();
-
-// ============ Scroll-spy (активная секция в навигации) ============
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-
-const spyObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      navLinks.forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-      });
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
-
-sections.forEach((s) => spyObserver.observe(s));
-
-// ============ Tilt на карточках проектов ============
-const cards = document.querySelectorAll('.project-card');
-
-cards.forEach((card) => {
-  card.addEventListener('mousemove', (e) => {
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -3;
-    const rotateY = ((x - centerX) / centerX) * 3;
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
-// ============ Магнитные кнопки ============
-const magneticButtons = document.querySelectorAll('.btn');
-
-magneticButtons.forEach((btn) => {
-  btn.addEventListener('mousemove', (e) => {
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const rect = btn.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-
-    btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
-  });
-
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = '';
-  });
-});
-
-// ============ Форма → Make webhook ============
-const WEBHOOK_URL = 'https://hook.eu1.make.com/ww1rpoh5vbiyelqh2t6bf47j2uuze1u8';
-
+// ============ Форма (webhook/CORS — позже) ============
+const WEBHOOK_URL = 'ВСТАВЬТЕ_ВАШ_WEBHOOK_URL'; // TODO: заменить на реальный endpoint (настроим отдельно)
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   status.textContent = 'Отправка...';
+  status.style.color = 'var(--text-muted)';
 
+  // form.elements — надёжный доступ к полям.
+  // form.name конфликтует со встроенным HTMLFormElement.name.
   const data = {
-    name: form.name.value,
-    contact: form.contact.value,
-    message: form.message.value
+    name: form.elements.name.value,
+    contact: form.elements.contact.value,
+    message: form.elements.message.value
   };
 
   try {
@@ -163,94 +225,59 @@ form.addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-
     if (response.ok) {
       status.textContent = 'Спасибо! Я свяжусь с вами.';
+      status.style.color = 'var(--accent-green)';
       form.reset();
+      setTimeout(closeModal, 2000);
     } else {
       status.textContent = 'Ошибка. Попробуйте позже.';
+      status.style.color = 'var(--accent-red)';
     }
   } catch (error) {
     status.textContent = 'Ошибка сети. Попробуйте позже.';
+    status.style.color = 'var(--accent-red)';
   }
 });
 
-// ============ Плавающая кнопка «Связаться» ============
-const floatingContact = document.getElementById('floatingContact');
-
-floatingContact.addEventListener('click', () => {
-  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-});
-
-// ============ Копирование контакта в клик ============
-const contactLinks = document.querySelectorAll('.contact-links a');
-
-contactLinks.forEach((link) => {
-  link.addEventListener('click', async (e) => {
-    const text = link.textContent.trim();
-    // Копируем только @username, если он есть
-    const match = text.match(/@[\w_]+/);
-    if (!match) return;
-
-    try {
-      await navigator.clipboard.writeText(match[0]);
-      const original = link.textContent;
-      link.textContent = '✓ Скопировано: ' + match[0];
-      setTimeout(() => { link.textContent = original; }, 1500);
-    } catch (err) {
-      // Если браузер запретил — молча пропускаем
-    }
+// ============ Фон Hero (FinisherHeader) ============
+if (typeof FinisherHeader !== 'undefined') {
+  new FinisherHeader({
+    "className": "finisher-header",
+    "count": 64,
+    "size": {
+      "min": 4,
+      "max": 329,
+      "pulse": 0.2
+    },
+    "speed": {
+      "x": {
+        "min": 0,
+        "max": 0.6
+      },
+      "y": {
+        "min": 0,
+        "max": 0.6
+      }
+    },
+    "colors": {
+      "background": "#080b11",
+      "particles": [
+        "#000fff",
+        "#5ddaf7",
+        "#fad1ae"
+      ]
+    },
+    "blending": "screen",
+    "opacity": {
+      "center": 0.15,
+      "edge": 0
+    },
+    "skew": 0,
+    "shapes": [
+      "c"
+    ]
   });
-});
-
-// ============ Бургер-меню ============
-const burger = document.getElementById('burger');
-const mobileMenu = document.getElementById('mobileMenu');
-const mobileMenuLinks = document.querySelectorAll('.mobile-menu-links a');
-
-function toggleMenu(force) {
-  const willOpen = force !== undefined ? force : !mobileMenu.classList.contains('open');
-  burger.classList.toggle('open', willOpen);
-  mobileMenu.classList.toggle('open', willOpen);
-  burger.setAttribute('aria-expanded', willOpen);
-  document.body.style.overflow = willOpen ? 'hidden' : '';
+} else {
+  console.warn('FinisherHeader не загружен — анимированный фон hero отключён.');
 }
-
-burger.addEventListener('click', () => toggleMenu());
-
-mobileMenuLinks.forEach((link) => {
-  link.addEventListener('click', () => toggleMenu(false));
-});
-
-// Закрытие по Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-    toggleMenu(false);
-  }
-});
-
-// ============ FAQ — текст появляется по буквам ============
-document.querySelectorAll('.faq-item').forEach((item) => {
-  const p = item.querySelector('p');
-  if (!p) return;
-  const originalText = p.textContent.trim();
-
-  item.addEventListener('toggle', () => {
-    if (item.open) {
-      p.innerHTML = '';
-      const chars = [...originalText];
-      chars.forEach((char, i) => {
-        const span = document.createElement('span');
-        span.className = 'faq-char';
-        // Пробелы неразрывные, чтобы переносы работали нормально
-        span.textContent = char === ' ' ? '\u00A0' : char;
-        // Задержка 0.012s на букву + плавное замедление на длинных текстах
-        span.style.animationDelay = (i * 0.012) + 's';
-        p.appendChild(span);
-      });
-    } else {
-      // При закрытии возвращаем исходный текст, чтобы при следующем открытии всё началось заново
-      p.textContent = originalText;
-    }
-  });
-});
