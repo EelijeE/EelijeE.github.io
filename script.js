@@ -3,12 +3,12 @@
 // ============ Анимация печати в Hero ============
 const codeContent = document.getElementById('typewriter-target');
 const codeToType = `
-<span class="code-line"><span class="code-title">ВЕБ-РАЗРАБОТЧИК</span></span>
-<span class="code-line"><span class="code-keyword">&lt;div&gt;</span> <span class="code-string">'Открыт к новым проектам'</span></span>
+<span class="code-line"><span class="code-title">FULLSTACK-РАЗРАБОТЧИК</span></span>
+<span class="code-line"><span class="code-keyword">&lt;div&gt;</span> <span class="code-string">'Создаю сайты, которые решают задачи бизнеса'</span></span>
 <span class="code-line indent-1"><span class="code-var">name</span>: <span class="code-string">'Илья Бабабеков'</span></span>
-<span class="code-line indent-2"><span class="code-tag">class</span>: <span class="code-string">'<span class="code-gold">Fullstack</span>, верстка с нуля,</span></span>
-<span class="code-line indent-3"><span class="code-string">правки и доработка проектов,</span></span>
-<span class="code-line indent-3"><span class="code-string"><span class="code-bl">WordPress</span> и <span class="code-red">1С-Битрикс</span>.'</span></span><span class="cursor"></span>
+<span class="code-line indent-2"><span class="code-tag">stack</span>: <span class="code-string">'Верстка с нуля, доработка и ускорение сайтов,</span></span>
+<span class="code-line indent-3"><span class="code-string"><span class="code-bl">WordPress</span> и <span class="code-red">1С-Битрикс</span>.'</span></span>
+<span class="code-line"><span class="code-keyword">&lt;/div&gt;</span></span><span class="cursor"></span>
 `;
 
 function typeWriterHTML(element, html, speed = 5) {

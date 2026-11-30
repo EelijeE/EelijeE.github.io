@@ -48,6 +48,9 @@
 html {
   scroll-behavior: smooth;
 }
+main{
+padding-bottom: 30px;
+}
 body {
   font-family: var(--font-main);
   background-color: var(--bg-main);
@@ -60,6 +63,7 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 40px;
+  padding-top: 130px;
 }
 
 /* ============ ФОН HERO ============ */
@@ -340,9 +344,9 @@ body {
 }
 
 /* ============ Секции ============ */
-.section {
+/* .section {
   margin: 150px auto;
-}
+} */
 .section-title {
   font-size: 2rem;
   font-weight: 800;
@@ -713,6 +717,12 @@ textarea:focus {
   opacity: 1;
   transform: translateY(0);
 }
+
+footer .container{
+padding: 10px;
+
+}
+
 
 /* ============ Адаптив ============ */
 @media (max-width: 950px) {
