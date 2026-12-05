@@ -398,7 +398,7 @@ body {
 /* Контейнер кнопок в hero — теперь переносит, а не вылезает */
 .btn-block {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
   gap: clamp(10px, 2.5vw, 30px);
@@ -724,8 +724,14 @@ padding: 10px;
 }
 
 
+@media (max-width: 1160px){
+.hero{
+padding: 100px 0 100px;
+}
+}
+
 /* ============ Адаптив ============ */
-@media (max-width: 950px) {
+@media (max-width: 1073px) {
   .hero-container {
     flex-direction: column;
   }
