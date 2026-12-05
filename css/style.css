@@ -1,6 +1,6 @@
 @font-face {
   font-family: "petrov";
-  src: url("./fonts/petrov_sans/PetrovSans-Trial-Light.otf") format("opentype");
+  src: url("../fonts/petrov_sans/PetrovSans-Trial-Light.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "fira";
-  src: url("./fonts/fira_code/FiraCode.ttf") format("truetype");
+  src: url("../fonts/fira_code/FiraCode.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -737,6 +737,10 @@ padding: 10px;
     padding: 0 20px;
   }
   
+  .btn-block{
+  align-self: center;
+  }
+  
   .nav-links {
   gap: 8px;}
 
@@ -758,8 +762,8 @@ padding: 10px;
      position: absolute относительно body/страницы, не viewport. */
   .logo {
     position: absolute;
-    top: 20px;
-    left: 50%;
+        top: 20px;
+        left: 12%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
