@@ -734,8 +734,8 @@ padding: 100px 0 100px;
 @media (max-width: 1073px) {
   .hero-container {
     flex-direction: column;
-            margin-top: 50px;
-                    min-height: 445px;
+            /* margin-top: 50px; */
+                    min-height: 430px;
   }
 }
 
@@ -847,6 +847,6 @@ padding: 100px 0 100px;
     width: 100%;
   }
     .hero {
-            margin-bottom: 150px;
+            margin-bottom: 95px;
   }
 }
