@@ -48,8 +48,8 @@
 html {
   scroll-behavior: smooth;
 }
-main{
-padding-bottom: 30px;
+main {
+  padding-bottom: 30px;
 }
 body {
   font-family: var(--font-main);
@@ -79,7 +79,7 @@ body {
 
 /* Плавный переход от динамического фона hero к следующей секции */
 .hero::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -718,16 +718,14 @@ textarea:focus {
   transform: translateY(0);
 }
 
-footer .container{
-padding: 10px;
-
+footer .container {
+  padding: 10px;
 }
 
-
-@media (max-width: 1160px){
-.hero{
-padding: 100px 0 100px;
-}
+@media (max-width: 1160px) {
+  .hero {
+    padding: 100px 0 100px;
+  }
 }
 
 /* ============ Адаптив ============ */
@@ -742,13 +740,14 @@ padding: 100px 0 100px;
   .container {
     padding: 0 20px;
   }
-  
-  .btn-block{
-  align-self: center;
+
+  .btn-block {
+    align-self: center;
   }
-  
+
   .nav-links {
-  gap: 8px;}
+    gap: 8px;
+  }
 
   /* ХЕДЕР — как в оригинале */
   .glass-header {
@@ -768,14 +767,18 @@ padding: 100px 0 100px;
      position: absolute относительно body/страницы, не viewport. */
   .logo {
     position: absolute;
-        top: 20px;
-        left: 12%;
+    top: 20px;
+    left: 12%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 8px 20px;
-    background: linear-gradient(135deg, rgba(40, 55, 80, 0.75), rgba(16, 22, 35, 0.55));
+    background: linear-gradient(
+      135deg,
+      rgba(40, 55, 80, 0.75),
+      rgba(16, 22, 35, 0.55)
+    );
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 100px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -804,6 +807,7 @@ padding: 100px 0 100px;
   .hero {
     padding: 100px 0 80px;
     min-height: auto;
+    margin-bottom: 90px;
   }
   .code-editor {
     font-size: 0.85rem;
