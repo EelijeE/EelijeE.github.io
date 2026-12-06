@@ -1,174 +1,134 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Forza10 — интернет-каталог | Илья Бабабеков</title>
-  <meta name="description" content="Коммерческий сайт с нуля для бренда ветеринарных кормов на 1С-Битрикс. Без макета — от референсов и словесного ТЗ." />
+  <meta name="description" content="Запуск коммерческого каталога на 1С-Битрикс с нуля. Настройка CMS, сервера и адаптивной верстки без готового дизайн-макета." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../style.css" />
+  
+  <!-- Подключаем ТОЛЬКО CSS кейсов -->
+  <link rel="stylesheet" href="../css/case-style.css" />
 </head>
 <body>
 
+  <!-- Шапка -->
   <header>
-    <div class="container nav">
-      <a href="../index.html" class="logo">
-        <!-- Вставьте тот же SVG-код логотипа -->
+    <div class="logo">
+      <a href="../index.html">
+        <svg width="25" height="30" viewBox="0 0 418 489" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="418" height="489" fill="url(#pattern0_54_3)" />
+          <!-- Вставь свои пути -->
+        </svg>
       </a>
-      <nav class="nav-links">
-        <a href="../index.html#about">О себе</a>
-        <a href="../index.html#services">Услуги</a>
-        <a href="../index.html#projects">Проекты</a>
-        <a href="../index.html#faq">FAQ</a>
-        <a href="../index.html#contact">Контакты</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
-      </nav>
-      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
+    <a href="../index.html" class="btn-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      На главную
+    </a>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <nav class="mobile-menu-links">
-      <a href="../index.html#about" data-num="01">О себе</a>
-      <a href="../index.html#services" data-num="02">Услуги</a>
-      <a href="../index.html#projects" data-num="03">Проекты</a>
-      <a href="../index.html#faq" data-num="04">FAQ</a>
-      <a href="../index.html#contact" data-num="05">Контакты</a>
-    </nav>
-  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <main>
+  <main class="case-container">
 
     <!-- Breadcrumb -->
-    <div class="container">
-      <nav class="breadcrumb">
-        <a href="../index.html">Главная</a>
-        <span>/</span>
-        <a href="../index.html#projects">Проекты</a>
-        <span>/</span>
-        <span class="current">Forza10</span>
-      </nav>
-    </div>
+    <nav class="breadcrumb reveal">
+      <a href="../index.html">Главная</a>
+      <span>/</span>
+      <a href="../index.html#projects">Проекты</a>
+      <span>/</span>
+      <span class="current">Forza10</span>
+    </nav>
 
     <!-- Hero кейса -->
-    <section class="case-hero container">
-      <div class="case-hero-content reveal">
-        <div class="case-meta">
-          <span class="case-category">Коммерческий проект</span>
-          <span class="case-dot">·</span>
-          <span class="case-year">2025</span>
-        </div>
-        <h1>Forza10 — интернет-каталог ветеринарных кормов</h1>
-        <p class="case-lead">
-          Коммерческий сайт с нуля на 1С-Битрикс. Без дизайн-макета — от референсов
-          и словесного ТЗ до готового продукта.
-        </p>
-        <div class="case-tags">
-          <span>1С-Битрикс</span>
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>JavaScript</span>
-          <span>PHP</span>
-          <span>Reg.ru</span>
-        </div>
-        <div class="case-actions">
-          <a href="https://форза10.рф" target="_blank" rel="noopener" class="btn btn-primary">Открыть сайт →</a>
-          <a href="../index.html#contact" class="btn btn-outline">Обсудить похожий проект</a>
-        </div>
+    <section class="case-hero reveal">
+      <div class="case-meta">
+        <span class="case-category">Коммерческий проект</span>
+        <span class="case-dot">·</span>
+        <span class="case-year">2025</span>
+      </div>
+      <h1>Forza10: запуск коммерческого каталога на 1С-Битрикс с нуля</h1>
+      <p class="case-lead">
+        Собрал полноценный e-commerce проект по словесному ТЗ и зарубежным референсам. Настроил CMS, сервер и адаптивную верстку без готового дизайн-макета.
+      </p>
+      <div class="case-tags">
+        <span>1С-Битрикс</span>
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>PHP (D7)</span>
+        <span>Reg.ru</span>
+      </div>
+      <div class="case-actions">
+        <!-- Кнопка теперь стеклянная (btn-outline) -->
+        <a href="https://форза10.рф" target="_blank" rel="noopener" class="btn btn-outline">Открыть сайт ↗</a>
+        <a href="../index.html#contact" class="btn btn-outline">Обсудить похожий проект</a>
       </div>
     </section>
 
     <!-- Обложка -->
-    <section class="container reveal">
+    <section class="reveal">
       <div class="case-cover">
         <img src="../images/forza10-preview.webp" alt="Главная страница Forza10" />
       </div>
     </section>
 
     <!-- Задача -->
-    <section class="container case-section reveal">
+    <section class="case-section reveal">
       <h2>Задача</h2>
       <p>
-        Разработать с нуля официальный интернет-каталог бренда профессиональных
-        ветеринарных кормов Forza10. Требовался быстрый, масштабируемый и визуально
-        выверенный коммерческий ресурс с корректным отображением на всех экранах.
-      </p>
-      <p>
-        <strong>Готового макета не было.</strong> На стартовом созвоне заказчик показал
-        два референса — латвийский и итальянский сайты бренда — и описал, что хотел
-        бы видеть. Задача — собрать финальный продукт из этого видения.
+        Клиенту требовался быстрый и масштабируемый каталог для презентации бренда. Главная сложность: <strong>отсутствие технического задания и дизайн-макетов</strong>. Были только два сайта-референса (Латвия и Италия) и пожелания заказчика. Нужно было спроектировать структуру и дизайн с нуля, уложившись в сроки.
       </p>
     </section>
 
     <!-- Что было сделано -->
-    <section class="container case-section reveal">
+    <section class="case-section reveal">
       <h2>Что было сделано</h2>
 
-      <h3>Архитектура и CMS</h3>
+      <h3>Техническая реализация</h3>
       <ul>
-        <li>Развернул и настроил 1С-Битрикс с индивидуальной структурой шаблона в <code>/local/templates/forza10</code>.</li>
-        <li>Спроектировал чистую файловую структуру и иерархию шаблонов — без лишних зависимостей, для высокой скорости загрузки.</li>
-        <li>Настроил серверное окружение на Reg.ru.</li>
+        <li>Настроил серверное окружение на Reg.ru, установил SSL-сертификат и подключил рабочую форму связи.</li>
+        <li>Разработал кастомный шаблон на 1С-Битрикс (<code>/local/templates/</code>). Отошел от дефолтных решений CMS, чтобы обеспечить высокую скорость загрузки и чистоту кода.</li>
+        <li>Сверстал адаптивную сетку каталога (Grid/Flexbox) и мобильное меню. Реализовал сложный умный поиск, который находит товар «Active» даже при запросе на кириллице («Актив»).</li>
       </ul>
 
-      <h3>Frontend и адаптив</h3>
-      <ul>
-        <li>Реализовал адаптивную вёрстку на HTML5, CSS3 (Grid и Flexbox) и JavaScript.</li>
-        <li>Проработал адаптивную шапку, мобильное бургер-меню, интерактивный поиск, сетку каталога и карточки товара.</li>
-        <li>Стилизовал и интегрировал компоненты каталога, меню и навигации.</li>
-      </ul>
-
-      <h3>Работа без макета</h3>
-      <ul>
-        <li>Проанализировал два сайта-референса, выделил ключевые блоки и логику, собрал структуру будущего сайта.</li>
-        <li>Работал в режиме живых правок: требования менялись по ходу — удерживал единый стиль и не терял сроки.</li>
-      </ul>
-    </section>
-
-    <!-- Галерея -->
-    <section class="container case-section reveal">
-      <h2>Как это выглядит</h2>
-      <div class="case-gallery">
-        <div class="case-gallery-item">
-          <img src="../images/forza10-catalog.webp" alt="Каталог товаров" />
-          <p class="case-caption">Каталог с сеткой товаров</p>
-        </div>
-        <div class="case-gallery-item">
-          <img src="../images/forza10-card.webp" alt="Карточка товара" />
-          <p class="case-caption">Карточка товара</p>
-        </div>
-        <div class="case-gallery-item">
-          <img src="../images/forza10-search.webp" alt="Умный поиск" />
-          <p class="case-caption">Умный поиск: находит «Active» по запросу «актив»</p>
-        </div>
-        <div class="case-gallery-item case-gallery-mobile">
-          <img src="../images/forza10-mobile.webp" alt="Мобильная версия" />
-          <p class="case-caption">Мобильная версия + бургер-меню</p>
-        </div>
+      <!-- Картинка 1: Каталог -->
+      <div class="case-inline-image">
+        <img src="../images/forza10-catalog.webp" alt="Каталог товаров" />
+        <span class="case-caption">Адаптивная сетка каталога с торговыми предложениями</span>
       </div>
+
+      <!-- Картинка 2: Поиск -->
+      <div class="case-inline-image">
+        <img src="../images/forza10-search.webp" alt="Умный поиск" />
+        <span class="case-caption">Умный поиск: находит «Active» по запросу «актив»</span>
+      </div>
+
+      <h3>Работа без ТЗ</h3>
+      <ul>
+        <li>Выступил в роли архитектора и дизайнера: проанализировал конкурентов, собрал структуру и предложил визуальные решения.</li>
+        <li>Оперативно вносил правки и адаптировался к меняющимся требованиям заказчика, сохраняя целостность проекта.</li>
+      </ul>
     </section>
 
     <!-- Технологии -->
-    <section class="container case-section reveal">
+    <section class="case-section reveal">
       <h2>Технологии</h2>
       <div class="case-tech-grid">
-        <div>
+        <div class="tech-card">
           <h4>CMS</h4>
           <p>1С-Битрикс</p>
         </div>
-        <div>
+        <div class="tech-card">
           <h4>Frontend</h4>
           <p>HTML5, CSS3 (Grid, Flexbox), JavaScript</p>
         </div>
-        <div>
+        <div class="tech-card">
           <h4>Backend</h4>
           <p>PHP (API Битрикса, D7)</p>
         </div>
-        <div>
+        <div class="tech-card">
           <h4>Инструменты</h4>
           <p>VS Code, Reg.ru</p>
         </div>
@@ -176,29 +136,23 @@
     </section>
 
     <!-- Результат -->
-    <section class="container case-section reveal">
+    <section class="case-section reveal">
       <h2>Результат</h2>
       <p>
-        Готовый коммерческий каталог с чистой архитектурой, быстрой загрузкой
-        и корректным отображением на всех устройствах. Сайт запущен и работает.
+        Клиент получил работающий каталог с кастомным дизайном и удобной админкой. Провел обучение заказчика: показал, как самостоятельно добавлять товары и менять контент без программиста. Сайт успешно запущен и работает в продакшене.
       </p>
-      <p>
-        <strong>Отдельно стоит отметить:</strong> проект собран без дизайн-макета —
-        от словесного ТЗ и референсов. Это потребовало не только технической работы,
-        но и умения слышать заказчика, предлагать решения и адаптироваться
-        к меняющимся требованиям.
-      </p>
-    </section>
 
-    <!-- Навигация между кейсами -->
-    <section class="container case-nav reveal">
-      <a href="../index.html#projects" class="case-nav-item">
-        <span class="case-nav-label">← Все проекты</span>
-      </a>
-      <a href="psy.html" class="case-nav-item case-nav-next">
-        <span class="case-nav-label">Следующий проект →</span>
-        <span class="case-nav-title">Сайт психолога на WordPress</span>
-      </a>
+      <!-- Картинка 3: Карточка товара -->
+      <div class="case-inline-image">
+        <img src="../images/forza10-card.webp" alt="Карточка товара" />
+        <span class="case-caption">Карточка товара с быстрым добавлением в заказ</span>
+      </div>
+
+      <!-- Картинка 4: Мобильная версия -->
+      <div class="case-inline-image">
+        <img src="../images/forza10-mobile.webp" alt="Мобильная версия" />
+        <span class="case-caption">Mobile-first верстка и удобное бургер-меню</span>
+      </div>
     </section>
 
   </main>
@@ -210,8 +164,7 @@
   </footer>
 
   <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
-  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <script src="../script.js"></script>
+  <script src="../scripts/case-script.js"></script>
 </body>
 </html>
