@@ -24,11 +24,11 @@
   --text-muted: #e7eaef;
 
   --accent-gold: #e6db6c;
-  --accent-red: #d20639;
+  --accent-red: #ff4593;
   --accent-blue: #2feeff;
   --accent-green: #50fa7b;
   --accent-purple: #bd93f9;
-  --accent-bl: #6e6efc;
+  --accent-bl: #9cbbff;
 
   --border-color: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.2);
@@ -58,10 +58,14 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
+section {
+    margin:0 auto 110px auto;
+
+}
 
 .container {
   max-width: 1280px;
-  margin: 0 auto;
+  /* margin: 0 auto; */
   padding: 0 40px;
   padding-top: 130px;
 }
@@ -105,6 +109,7 @@ body {
   width: 100%;
   display: flex;
   justify-content: space-between;
+  margin: 0 auto;
 }
 
 /* ============ ХЕДЕР (БЕЗ ИЗМЕНЕНИЙ) ============ */
@@ -293,6 +298,55 @@ body {
 }
 
 /* ============ FAQ ============ */
+.faq-price {
+  margin-top: 24px;
+}
+.faq-price-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+.faq-price-title span {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--accent-blue);
+}
+.faq-price-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: 0.88rem;
+}
+.faq-price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.faq-price-list li:last-child {
+  border-bottom: none;
+}
+.faq-price-list li span:first-child {
+  color: var(--text-muted);
+}
+.faq-price-list li span:last-child {
+  color: var(--accent-blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .faq-list {
   max-width: 800px;
 }
@@ -344,9 +398,7 @@ body {
 }
 
 /* ============ Секции ============ */
-/* .section {
-  margin: 150px auto;
-} */
+
 .section-title {
   font-size: 2rem;
   font-weight: 800;
@@ -382,7 +434,7 @@ body {
 }
 .btn-primary {
   color: #ffffff;
-  transform: translateY(24px);
+  transform: translateY(-10px);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
@@ -712,6 +764,7 @@ textarea:focus {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease, transform 0.6s ease;
+
 }
 .reveal.visible {
   opacity: 1;
@@ -806,7 +859,7 @@ padding: 100px 0 100px;
   .hero {
     padding: 100px 0 80px;
     min-height: auto;
-            margin-bottom: 90px;
+            /* margin-bottom: 90px; */
   }
   .code-editor {
     font-size: 0.85rem;
@@ -842,11 +895,20 @@ padding: 100px 0 100px;
     flex-direction: column;
     align-items: stretch;
     width: 100%;
+            margin-top: -17px;
   }
   .btn-block .btn {
     width: 100%;
   }
     .hero {
             margin-bottom: 95px;
+  }
+  .code-content :nth-child(1){
+  line-height: 40px;
+  margin-bottom: -2px;
+  }
+  .line-numbers{
+  padding-top: 40px;
+  gap: 10px;
   }
 }

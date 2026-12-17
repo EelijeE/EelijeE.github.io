@@ -143,6 +143,30 @@ header {
   transform: scale(0.95);
 }
 
+/* Верхняя строка: кнопка "На главную" + подсказка */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+      justify-content: space-between;
+}
+
+.builder-hint {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.75;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.builder-hint .hint-arrow {
+  color: var(--accent-blue);
+  opacity: 0.9;
+}
+
 .control-group h3 {
   font-size: 0.85rem;
   margin-bottom: 12px;
@@ -356,7 +380,7 @@ select option {
 .sidebar-calc {
   padding: 20px;
   background: var(--bg-glass);
-  border-top: 1px solid var(--border-color);
+  border-top: 3px solid var(--border-color);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   display: flex;
@@ -656,7 +680,7 @@ select option {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  padding: 15px 32px;
+  padding: 10px 32px;
   border-radius: 100px;
   font-family: var(--font-main);
   font-size: 1rem;
@@ -723,7 +747,10 @@ select option {
   .sidebar-calc {
     flex-shrink: 0; /* Запрещаем ему сжиматься */
     /* Безопасный отступ для айфонов (учет полоски Home) */
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); 
+   padding: 10px 20px 15px 20px;
+       gap: 5px;
+       flex-direction: row;
+       justify-content: space-between;
   }
   
   /* Скрываем холст в основном потоке */
@@ -770,7 +797,10 @@ select option {
     cursor: pointer;
   }
 
-  .btn-mobile-view { display: block; width: 100%; }
+  .btn-mobile-view { display: block; 
+  max-width: 300px;
+
+  }
   
   .mobile-modal-stats {
     display: flex;
@@ -807,4 +837,12 @@ select option {
   }
 
   .mock-hero h2 { font-size: 1.8rem; }
+}
+
+@media (max-width: 590px){
+.sidebar-calc{
+flex-direction: column;
+align-items: center;
+width: 100%;
+}
 }

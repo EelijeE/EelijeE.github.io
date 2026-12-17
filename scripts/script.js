@@ -241,43 +241,43 @@ form.addEventListener('submit', async (e) => {
 });
 
 // ============ Фон Hero (FinisherHeader) ============
-if (typeof FinisherHeader !== 'undefined') {
-  new FinisherHeader({
-    "className": "finisher-header",
-    "count": 64,
-    "size": {
-      "min": 4,
-      "max": 329,
-      "pulse": 0.2
-    },
-    "speed": {
-      "x": {
-        "min": 0,
-        "max": 0.6
-      },
-      "y": {
-        "min": 0,
-        "max": 0.6
-      }
-    },
-    "colors": {
-      "background": "#080b11",
-      "particles": [
-        "#000fff",
-        "#5ddaf7",
-        "#fad1ae"
-      ]
-    },
-    "blending": "screen",
-    "opacity": {
-      "center": 0.15,
-      "edge": 0
-    },
-    "skew": 0,
-    "shapes": [
-      "c"
-    ]
-  });
-} else {
-  console.warn('FinisherHeader не загружен — анимированный фон hero отключён.');
-}
+// if (typeof FinisherHeader !== 'undefined') {
+//   new FinisherHeader({
+//     "className": "finisher-header",
+//     "count": 64,
+//     "size": {
+//       "min": 4,
+//       "max": 329,
+//       "pulse": 0.2
+//     },
+//     "speed": {
+//       "x": {
+//         "min": 0,
+//         "max": 0.6
+//       },
+//       "y": {
+//         "min": 0,
+//         "max": 0.6
+//       }
+//     },
+//     "colors": {
+//       "background": "#080b11",
+//       "particles": [
+//         "#000fff",
+//         "#5ddaf7",
+//         "#fad1ae"
+//       ]
+//     },
+//     "blending": "screen",
+//     "opacity": {
+//       "center": 0.15,
+//       "edge": 0
+//     },
+//     "skew": 0,
+//     "shapes": [
+//       "c"
+//     ]
+//   });
+// } else {
+//   console.warn('FinisherHeader не загружен — анимированный фон hero отключён.');
+// }
